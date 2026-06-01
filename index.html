@@ -7,483 +7,184 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #F5F0E8;
-    --warm-white: #FDFAF4;
-    --ink: #1A1510;
-    --ink-light: #4A3F32;
-    --ink-faint: #9B8E7E;
-    --accent: #C4390A;
-    --accent-soft: #E8C4B4;
-    --safe: #2A6E4A;
-    --safe-soft: #C4E0D0;
-    --warn: #B87A00;
-    --warn-soft: #F5E6B8;
-    --critical: #C4390A;
-    --critical-soft: #F5D4C8;
-    --border: #D4C8B4;
-    --shadow: rgba(26,21,16,0.08);
+    --cream: #F5F0E8; --warm-white: #FDFAF4; --ink: #1A1510;
+    --ink-light: #4A3F32; --ink-faint: #9B8E7E; --accent: #C4390A;
+    --accent-soft: #E8C4B4; --safe: #2A6E4A; --safe-soft: #C4E0D0;
+    --warn: #B87A00; --warn-soft: #F5E6B8; --critical: #C4390A;
+    --critical-soft: #F5D4C8; --border: #D4C8B4;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Mono', monospace; min-height: 100vh; }
 
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'DM Mono', monospace;
-    min-height: 100vh;
-    padding: 0;
-  }
+  .masthead { background: var(--ink); color: var(--cream); padding: 24px 28px 20px; border-bottom: 3px solid var(--accent); }
+  .masthead-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .masthead h1 { font-family: 'Libre Baskerville', serif; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+  .masthead h1 span { color: var(--accent-soft); font-style: italic; }
+  .masthead-date { font-size: 10px; color: var(--ink-faint); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px; }
+  .today-badge { background: var(--accent); color: white; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; font-weight: 500; white-space: nowrap; }
 
-  .masthead {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 28px 32px 24px;
-    border-bottom: 3px solid var(--accent);
-  }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
 
-  .masthead-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .masthead h1 {
-    font-family: 'Libre Baskerville', serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    line-height: 1.1;
-  }
-
-  .masthead h1 span {
-    color: var(--accent-soft);
-    font-style: italic;
-  }
-
-  .masthead-date {
-    font-size: 11px;
-    color: var(--ink-faint);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-top: 6px;
-  }
-
-  .today-badge {
-    background: var(--accent);
-    color: white;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    font-weight: 500;
-  }
-
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 32px 24px;
-  }
-
-  /* TABS */
-  .tabs {
-    display: flex;
-    border-bottom: 2px solid var(--border);
-    margin-bottom: 32px;
-    gap: 0;
-  }
-
+  /* TABS — scrollable on mobile */
+  .tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 0; }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
-    background: none;
-    border: none;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 12px 20px;
-    cursor: pointer;
-    color: var(--ink-faint);
-    border-bottom: 3px solid transparent;
-    margin-bottom: -2px;
-    transition: all 0.15s;
+    background: none; border: none; font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 10px 14px; cursor: pointer; color: var(--ink-faint);
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+    transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
   }
-
-  .tab-btn.active {
-    color: var(--ink);
-    border-bottom-color: var(--accent);
-    font-weight: 500;
-  }
-
-  .tab-btn:hover:not(.active) {
-    color: var(--ink-light);
-  }
-
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+  .tab-btn:hover:not(.active) { color: var(--ink-light); }
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
+  .section-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* SUMMARY BANNER */
+  .summary-banner { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 20px; }
+  .summary-cell { background: var(--warm-white); padding: 14px; text-align: center; cursor: pointer; transition: background 0.15s, transform 0.1s; user-select: none; }
+  .summary-cell:hover { background: #f0ebe0; }
+  .summary-cell.active-filter { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .summary-cell.active-filter-red { background: var(--critical-soft); }
+  .summary-cell.active-filter-yellow { background: var(--warn-soft); }
+  .summary-cell.active-filter-green { background: var(--safe-soft); }
+  .summary-num { font-family: 'Libre Baskerville', serif; font-size: 30px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .summary-num.red { color: var(--critical); } .summary-num.yellow { color: var(--warn); } .summary-num.green { color: var(--safe); }
+  .summary-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-faint); }
+  .filter-hint { font-size: 9px; color: var(--ink-faint); margin-top: 4px; letter-spacing: 0.5px; }
+  /* hidden cards when filter is active */
+  .stock-card.hidden-by-filter { display: none; }
+
   /* STOCK CARDS */
-  .section-label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .stock-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-    margin-bottom: 32px;
-  }
-
-  .stock-card {
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    padding: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .stock-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-  }
-
+  .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 10px; margin-bottom: 24px; }
+  .stock-card { background: var(--warm-white); border: 1px solid var(--border); padding: 14px; position: relative; overflow: hidden; }
+  .stock-card::before { content: ''; position: absolute; left:0; top:0; bottom:0; width:4px; }
   .stock-card.status-safe::before { background: var(--safe); }
   .stock-card.status-warn::before { background: var(--warn); }
   .stock-card.status-critical::before { background: var(--critical); }
-
-  .stock-card-name {
-    font-family: 'Libre Baskerville', serif;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .stock-card-doses {
-    font-size: 10px;
-    color: var(--ink-faint);
-    letter-spacing: 0.5px;
-    margin-bottom: 12px;
-    line-height: 1.6;
-  }
-
-  .stock-card-count {
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: -1px;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stock-card-days {
-    font-size: 11px;
-    color: var(--ink-faint);
-  }
-
-  .status-chip {
-    display: inline-block;
-    font-size: 9px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    margin-top: 8px;
-    font-weight: 500;
-  }
-
+  .stock-card-name { font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .stock-card-doses { font-size: 10px; color: var(--ink-faint); letter-spacing: 0.5px; margin-bottom: 10px; line-height: 1.5; }
+  .stock-card-count { font-size: 26px; font-weight: 500; letter-spacing: -1px; line-height: 1; margin-bottom: 3px; }
+  .stock-card.status-safe .stock-card-count { color: var(--safe); }
+  .stock-card.status-warn .stock-card-count { color: var(--warn); }
+  .stock-card.status-critical .stock-card-count { color: var(--critical); }
+  .stock-card-days { font-size: 10px; color: var(--ink-faint); }
+  .status-chip { display: inline-block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 7px; margin-top: 7px; font-weight: 500; }
   .stock-card.status-safe .status-chip { background: var(--safe-soft); color: var(--safe); }
   .stock-card.status-warn .status-chip { background: var(--warn-soft); color: var(--warn); }
   .stock-card.status-critical .status-chip { background: var(--critical-soft); color: var(--critical); }
 
-  .stock-card.status-safe .stock-card-count { color: var(--safe); }
-  .stock-card.status-warn .stock-card-count { color: var(--warn); }
-  .stock-card.status-critical .stock-card-count { color: var(--critical); }
-
   /* PURCHASE TIMELINE */
-  .timeline {
-    position: relative;
-    padding-left: 24px;
-    margin-bottom: 32px;
-  }
-
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 7px; top: 0; bottom: 0;
-    width: 1px;
-    background: var(--border);
-  }
-
-  .timeline-group {
-    margin-bottom: 8px;
-  }
-
-  .timeline-date-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
-
-  .timeline-dot {
-    position: absolute;
-    left: 0;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    border: 2px solid var(--ink);
-    background: var(--cream);
-    margin-top: 2px;
-  }
-
+  .timeline { position: relative; padding-left: 24px; margin-bottom: 24px; }
+  .timeline::before { content:''; position:absolute; left:7px; top:0; bottom:0; width:1px; background: var(--border); }
+  .timeline-group { margin-bottom: 8px; }
+  .timeline-date-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .timeline-dot { position:absolute; left:0; width:15px; height:15px; border-radius:50%; border:2px solid var(--ink); background: var(--cream); margin-top:2px; }
   .timeline-dot.urgent { border-color: var(--critical); background: var(--critical); }
   .timeline-dot.soon { border-color: var(--warn); background: var(--warn); }
   .timeline-dot.ok { border-color: var(--safe); background: var(--safe); }
-
-  .timeline-date {
-    font-family: 'Libre Baskerville', serif;
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .timeline-dow {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  .days-away {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    font-weight: 500;
-  }
-
+  .timeline-date { font-family: 'Libre Baskerville', serif; font-size: 15px; font-weight: 700; }
+  .days-away { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; font-weight: 500; }
   .days-away.urgent { background: var(--critical-soft); color: var(--critical); }
   .days-away.soon { background: var(--warn-soft); color: var(--warn); }
   .days-away.ok { background: var(--safe-soft); color: var(--safe); }
-
-  .timeline-items {
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    padding: 12px 16px;
-    margin-bottom: 16px;
-  }
-
-  .timeline-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-  }
-
+  .timeline-items { background: var(--warm-white); border: 1px solid var(--border); padding: 10px 14px; margin-bottom: 14px; }
+  .timeline-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; gap: 8px; flex-wrap: wrap; }
   .timeline-item:last-child { border-bottom: none; }
+  .timeline-item-name { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: 13px; }
+  .timeline-item-stock { font-size: 10px; color: var(--ink-faint); }
 
-  .timeline-item-name {
-    font-family: 'Libre Baskerville', serif;
-    font-weight: 700;
-  }
+  /* GCAL BUTTON */
+  .gcal-section { margin-bottom: 20px; }
+  .gcal-btn { display: inline-flex; align-items: center; gap: 8px; background: #1a73e8; color: white; border: none; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 18px; cursor: pointer; font-weight: 500; }
+  .gcal-btn:hover { background: #1557b0; }
+  .gcal-btn svg { width:14px; height:14px; flex-shrink:0; }
+  .gcal-info { font-size: 11px; color: var(--ink-faint); margin-top: 8px; line-height: 1.6; }
 
-  .timeline-item-stock {
-    font-size: 11px;
-    color: var(--ink-faint);
-  }
-
-  /* SCHEDULE TAB */
-  .schedule-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  @media (max-width: 600px) {
-    .schedule-grid { grid-template-columns: 1fr; }
-    .stock-grid { grid-template-columns: 1fr 1fr; }
-  }
-
-  .time-block {
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-
-  .time-block-header {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 10px 14px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .time-block-header .time-label {
-    font-family: 'Libre Baskerville', serif;
-    font-size: 13px;
-    font-style: italic;
-    font-weight: 400;
-    color: var(--accent-soft);
-    letter-spacing: 0;
-  }
-
-  .time-block-body {
-    padding: 12px 14px;
-  }
-
-  .med-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 12px;
-  }
-
+  /* SCHEDULE */
+  .schedule-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 20px; }
+  @media(max-width:600px){ .schedule-grid { grid-template-columns:1fr; } }
+  .time-block { background: var(--warm-white); border: 1px solid var(--border); overflow: hidden; }
+  .time-block-header { background: var(--ink); color: var(--cream); padding: 9px 13px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .time-block-header .time-label { font-family:'Libre Baskerville',serif; font-size:13px; font-style:italic; font-weight:400; color:var(--accent-soft); letter-spacing:0; }
+  .time-block-body { padding: 10px 13px; }
+  .med-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 12px; }
   .med-row:last-child { border-bottom: none; }
+  .med-qty { background: var(--ink); color: var(--cream); font-size: 10px; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-weight: 500; flex-shrink: 0; }
+  .med-name { font-family: 'Libre Baskerville', serif; font-size: 12px; }
+  .med-note { font-size: 9px; color: var(--ink-faint); margin-left: auto; }
 
-  .med-qty {
-    background: var(--ink);
-    color: var(--cream);
-    font-size: 10px;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-
-  .med-name { font-family: 'Libre Baskerville', serif; font-size: 13px; }
-
-  .med-note {
-    font-size: 9px;
-    color: var(--ink-faint);
-    letter-spacing: 0.5px;
-    margin-left: auto;
-  }
-
-  /* STOCK INPUT SECTION */
-  .update-section {
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    padding: 20px;
-    margin-bottom: 24px;
-  }
-
-  .update-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .input-group label {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
+  /* UPDATE STOCK */
+  .update-section { background: var(--warm-white); border: 1px solid var(--border); padding: 18px; margin-bottom: 20px; }
+  .update-intro { font-size: 11px; color: var(--ink-faint); line-height: 1.6; margin-bottom: 16px; }
+  .update-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; }
+  .input-group { display: flex; flex-direction: column; gap: 4px; }
+  .input-group label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint); }
+  .input-group .expected-hint { font-size: 10px; color: var(--safe); font-weight: 500; }
+  .input-group .diff-hint { font-size: 10px; font-weight: 500; }
+  .diff-hint.over { color: var(--safe); }
+  .diff-hint.under { color: var(--critical); }
+  .diff-hint.match { color: var(--ink-faint); }
+  .input-wrap { position: relative; }
   .input-group input {
-    font-family: 'DM Mono', monospace;
-    font-size: 16px;
-    font-weight: 500;
-    border: 1px solid var(--border);
-    background: var(--cream);
-    padding: 8px 10px;
-    color: var(--ink);
-    width: 100%;
-    outline: none;
+    font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--cream); padding: 7px 9px;
+    color: var(--ink); width: 100%; outline: none;
   }
+  .input-group input:focus { border-color: var(--ink); }
+  .input-group input.mismatch { border-color: var(--critical); background: #fff8f6; }
+  .input-group input.match-ok { border-color: var(--safe); }
 
-  .input-group input:focus {
-    border-color: var(--ink);
+  /* PURCHASE LOG */
+  .purchase-log-section { background: var(--warm-white); border: 1px solid var(--border); padding: 18px; margin-bottom: 20px; }
+  .purchase-log-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; margin: 14px 0; }
+  .log-history { margin-top: 20px; }
+  .log-entry { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 11px; gap: 10px; }
+  .log-entry:last-child { border-bottom: none; }
+  .log-entry-date { color: var(--ink-faint); white-space: nowrap; font-size: 10px; }
+  .log-entry-items { flex: 1; line-height: 1.7; }
+  .log-entry-pill { display: inline-block; background: var(--safe-soft); color: var(--safe); font-size: 9px; padding: 1px 6px; letter-spacing: 0.5px; margin: 1px 2px; }
+  .log-entry-delete { background: none; border: none; color: var(--ink-faint); cursor: pointer; font-size: 14px; padding: 0 4px; flex-shrink: 0; }
+  .log-entry-delete:hover { color: var(--critical); }
+
+  /* ADD MEDICINE */
+  .add-med-section { background: var(--warm-white); border: 1px solid var(--border); padding: 18px; margin-bottom: 20px; }
+  .add-med-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  @media(max-width:500px){ .add-med-grid { grid-template-columns: 1fr; } }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-group label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-faint); }
+  .field-group input, .field-group select, .field-group textarea {
+    font-family: 'DM Mono', monospace; font-size: 13px; border: 1px solid var(--border);
+    background: var(--cream); padding: 8px 10px; color: var(--ink); outline: none; width: 100%;
   }
+  .field-group textarea { resize: vertical; min-height: 70px; font-size: 12px; }
+  .field-group input:focus, .field-group select:focus, .field-group textarea:focus { border-color: var(--ink); }
+  .dose-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .full-width { grid-column: 1 / -1; }
+  .med-list-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 14px; }
+  .med-list-table th { text-align: left; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-faint); padding: 6px 8px; border-bottom: 2px solid var(--border); }
+  .med-list-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .med-list-table tr:last-child td { border-bottom: none; }
+  .med-list-table .med-td-name { font-family:'Libre Baskerville',serif; font-weight:700; font-size:13px; }
+  .med-td-notes { font-size: 10px; color: var(--ink-faint); line-height: 1.5; max-width: 220px; }
+  .btn-del { background: none; border: 1px solid var(--border); color: var(--ink-faint); font-family:'DM Mono',monospace; font-size:10px; padding:3px 8px; cursor:pointer; }
+  .btn-del:hover { border-color: var(--critical); color: var(--critical); }
 
-  .btn {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 10px 20px;
-    cursor: pointer;
-    border: none;
-    font-weight: 500;
-    transition: all 0.15s;
-  }
-
-  .btn-primary {
-    background: var(--ink);
-    color: var(--cream);
-    margin-top: 16px;
-  }
-
+  /* BUTTONS */
+  .btn { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:10px 20px; cursor:pointer; border:none; font-weight:500; transition: all 0.15s; }
+  .btn-primary { background: var(--ink); color: var(--cream); }
   .btn-primary:hover { background: var(--accent); }
+  .btn-secondary { background: var(--cream); color: var(--ink); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--ink); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
-  .summary-banner {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: 24px;
-  }
+  .info-note { font-size: 11px; color: var(--ink-faint); padding: 10px 14px; border-left: 3px solid var(--border); line-height: 1.6; margin-top: 14px; }
+  .info-note strong { color: var(--ink); }
 
-  .summary-cell {
-    background: var(--warm-white);
-    padding: 16px;
-    text-align: center;
-  }
-
-  .summary-num {
-    font-family: 'Libre Baskerville', serif;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .summary-num.red { color: var(--critical); }
-  .summary-num.yellow { color: var(--warn); }
-  .summary-num.green { color: var(--safe); }
-
-  .summary-label {
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  .purchase-note {
-    font-size: 11px;
-    color: var(--ink-faint);
-    margin-top: 16px;
-    padding: 10px;
-    border-left: 3px solid var(--border);
-    line-height: 1.6;
-  }
-
-  .purchase-note strong { color: var(--ink); }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--cream); padding: 10px 20px; font-size: 12px; letter-spacing: 1px; display: none; z-index: 999; }
+  .toast.show { display: block; }
 </style>
 </head>
 <body>
@@ -499,184 +200,363 @@
 </div>
 
 <div class="container">
-
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('stock')">Stock Status</button>
-    <button class="tab-btn" onclick="switchTab('purchase')">Purchase Reminders</button>
-    <button class="tab-btn" onclick="switchTab('schedule')">Daily Schedule</button>
-    <button class="tab-btn" onclick="switchTab('update')">Update Stock</button>
+    <button class="tab-btn active"  onclick="switchTab('stock')">Stock Status</button>
+    <button class="tab-btn"         onclick="switchTab('purchase')">Purchase Reminders</button>
+    <button class="tab-btn"         onclick="switchTab('schedule')">Daily Schedule</button>
+    <button class="tab-btn"         onclick="switchTab('update')">Update Stock</button>
+    <button class="tab-btn"         onclick="switchTab('log')">Log Purchase</button>
+    <button class="tab-btn"         onclick="switchTab('addmed')">Add Medicine</button>
   </div>
 
-  <!-- STOCK TAB -->
+  <!-- ═══════════════════ STOCK STATUS ═══════════════════ -->
   <div class="tab-content active" id="tab-stock">
     <div class="summary-banner" id="summaryBanner"></div>
-    <div class="section-label">Current Stock — as of 2 June 2026 (after preparing tomorrow's doses)</div>
+    <div class="section-label" id="stockSectionLabel"></div>
     <div class="stock-grid" id="stockGrid"></div>
   </div>
 
-  <!-- PURCHASE TAB -->
+  <!-- ═══════════════════ PURCHASE REMINDERS ═══════════════════ -->
   <div class="tab-content" id="tab-purchase">
     <div class="section-label">Recommended Purchase Dates</div>
-    <div class="timeline" id="purchaseTimeline"></div>
-    <div class="purchase-note">
-      <strong>Note:</strong> Purchase dates shown are when stock runs out if not replenished. Plan purchases at least 1–3 days before these dates. Medicines running out at the same time are grouped together to minimise pharmacy trips.
+    <div class="gcal-section">
+      <button class="gcal-btn" onclick="exportToGCal()">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+        Add Urgent Reminders to Google Calendar
+      </button>
+      <div class="gcal-info">Creates a calendar event <strong>7 days before each medicine runs out</strong> — the day it enters urgent status. The event description includes the exact run-out date.</div>
     </div>
+    <div class="timeline" id="purchaseTimeline"></div>
+    <div class="info-note"><strong>Note:</strong> Medicines running out within 3 days of each other are grouped for one pharmacy trip. Plan purchases at least 1–3 days before the listed date.</div>
   </div>
 
-  <!-- SCHEDULE TAB -->
+  <!-- ═══════════════════ DAILY SCHEDULE ═══════════════════ -->
   <div class="tab-content" id="tab-schedule">
     <div class="section-label" id="scheduleLabel"></div>
     <div class="schedule-grid" id="scheduleGrid"></div>
   </div>
 
-  <!-- UPDATE TAB -->
+  <!-- ═══════════════════ UPDATE STOCK ═══════════════════ -->
   <div class="tab-content" id="tab-update">
     <div class="section-label">Update Actual Stock Count</div>
     <div class="update-section">
-      <p style="font-size:12px; color:var(--ink-faint); line-height:1.6;">Enter the current physical count after preparing the day's doses. This recalculates all run-out dates and purchase reminders.</p>
+      <p class="update-intro">Enter the actual physical count. <strong>Expected</strong> shows what the count should be based on daily usage since the last update. Highlighted fields = discrepancy found.</p>
       <div class="update-grid" id="updateGrid"></div>
-      <button class="btn btn-primary" onclick="saveStock()">Save Stock Counts</button>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveStock()">Save Stock Counts</button>
+        <button class="btn btn-secondary" onclick="fillExpected()">Fill with Expected</button>
+      </div>
+    </div>
+    <div class="info-note"><strong>Fill with Expected</strong> auto-fills the expected counts so you can quickly confirm or correct individual medicines.</div>
+  </div>
+
+  <!-- ═══════════════════ LOG PURCHASE ═══════════════════ -->
+  <div class="tab-content" id="tab-log">
+    <div class="section-label">Log a Purchase</div>
+    <div class="purchase-log-section">
+      <p class="update-intro">Enter the quantity purchased for each medicine. Leave at 0 if not purchased. This adds to your current stock automatically.</p>
+      <div class="purchase-log-grid" id="purchaseLogGrid"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="savePurchaseLog()">Add to Stock</button>
+        <button class="btn btn-secondary" onclick="clearPurchaseInputs()">Clear All</button>
+      </div>
+    </div>
+    <div class="log-history">
+      <div class="section-label">Purchase History</div>
+      <div id="purchaseHistory"></div>
     </div>
   </div>
 
+  <!-- ═══════════════════ ADD MEDICINE ═══════════════════ -->
+  <div class="tab-content" id="tab-addmed">
+    <div class="section-label">Add New Medicine</div>
+    <div class="add-med-section">
+      <p class="update-intro">Add a new medicine with its dosage schedule and directions for use.</p>
+      <div class="add-med-grid">
+        <div class="field-group full-width">
+          <label>Medicine Name</label>
+          <input type="text" id="newMedName" placeholder="e.g. Metformin">
+        </div>
+        <div class="field-group full-width">
+          <label>Doses per session (Morning / Noon / Evening)</label>
+          <div class="dose-row">
+            <div class="field-group">
+              <label>Morning</label>
+              <input type="number" id="newMedMorning" value="0" min="0">
+            </div>
+            <div class="field-group">
+              <label>Noon</label>
+              <input type="number" id="newMedNoon" value="0" min="0">
+            </div>
+            <div class="field-group">
+              <label>Evening</label>
+              <input type="number" id="newMedEvening" value="0" min="0">
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Special Days</label>
+          <select id="newMedSpecial">
+            <option value="daily">Every day</option>
+            <option value="mwf">Mon / Wed / Fri only</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Starting Stock</label>
+          <input type="number" id="newMedStock" value="0" min="0">
+        </div>
+        <div class="field-group full-width">
+          <label>Directions for Use / Notes</label>
+          <textarea id="newMedNotes" placeholder="e.g. Take after meals. For blood pressure control."></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="addNewMedicine()">Add Medicine</button>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:8px">All Medicines</div>
+    <table class="med-list-table" id="medListTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Schedule</th><th>Stock</th><th>Directions</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="medListBody"></tbody>
+    </table>
+  </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-const MEDICINES = [
-  { name: 'Vomizole',   morning: 1, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Mucosta',    morning: 1, noon: 0, evening: 1, pladogrel: false },
-  { name: 'Gliquidone', morning: 1, noon: 1, evening: 1, pladogrel: false },
-  { name: 'Jardiance',  morning: 1, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Arcalion',   morning: 2, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Neuroaid',   morning: 2, noon: 2, evening: 2, pladogrel: false },
-  { name: 'Concor',     morning: 1, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Interlac',   morning: 1, noon: 0, evening: 1, pladogrel: false },
-  { name: 'Pladogrel',  morning: 1, noon: 0, evening: 0, pladogrel: true  },
-  { name: 'Glaucon',    morning: 1, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Aspar K',    morning: 1, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Vitafol',    morning: 1, noon: 0, evening: 0, pladogrel: false },
-  { name: 'Prostam',    morning: 0, noon: 1, evening: 0, pladogrel: false },
-  { name: 'Rozet',      morning: 0, noon: 0, evening: 1, pladogrel: false },
-  { name: 'Canderin',   morning: 0, noon: 0, evening: 1, pladogrel: false },
+// ─────────────────────────────────────────────
+// DATA MODEL
+// ─────────────────────────────────────────────
+const BUILTIN_MEDICINES = [
+  { name:'Vomizole',   morning:1, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Mucosta',    morning:1, noon:0, evening:1, special:'daily', notes:''},
+  { name:'Gliquidone', morning:1, noon:1, evening:1, special:'daily', notes:''},
+  { name:'Jardiance',  morning:1, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Arcalion',   morning:2, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Neuroaid',   morning:2, noon:2, evening:2, special:'daily', notes:''},
+  { name:'Concor',     morning:1, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Interlac',   morning:1, noon:0, evening:1, special:'daily', notes:''},
+  { name:'Pladogrel',  morning:1, noon:0, evening:0, special:'mwf',   notes:'Mon / Wed / Fri only'},
+  { name:'Glaucon',    morning:1, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Aspar K',    morning:1, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Vitafol',    morning:1, noon:0, evening:0, special:'daily', notes:''},
+  { name:'Prostam',    morning:0, noon:1, evening:0, special:'daily', notes:''},
+  { name:'Rozet',      morning:0, noon:0, evening:1, special:'daily', notes:''},
+  { name:'Canderin',   morning:0, noon:0, evening:1, special:'daily', notes:''},
 ];
 
 const DEFAULT_STOCK = {
-  'Vomizole': 20, 'Mucosta': 28, 'Gliquidone': 23, 'Jardiance': 10,
-  'Arcalion': 10, 'Vitafol': 22, 'Neuroaid': 76, 'Concor': 13,
-  'Interlac': 63, 'Aspar K': 13, 'Glaucon': 20, 'Prostam': 16,
-  'Rozet': 17, 'Canderin': 14, 'Pladogrel': 26
+  'Vomizole':20,'Mucosta':28,'Gliquidone':23,'Jardiance':10,
+  'Arcalion':10,'Vitafol':22,'Neuroaid':76,'Concor':13,
+  'Interlac':63,'Aspar K':13,'Glaucon':20,'Prostam':16,
+  'Rozet':17,'Canderin':14,'Pladogrel':26
 };
 
-// Stock is as-of after preparing June 2 doses, so countdown starts from June 2
-const STOCK_DATE = new Date(2026, 5, 2); // June 2, 2026 (month is 0-indexed)
+// Stock recorded after preparing doses for June 2, 2026
+const STOCK_DATE = new Date(2026,5,2);
+
+function getMedicines() {
+  const extra = JSON.parse(localStorage.getItem('dadMedExtra') || '[]');
+  return [...BUILTIN_MEDICINES, ...extra];
+}
 
 function loadStock() {
   const saved = localStorage.getItem('dadMedStock');
-  if (saved) return JSON.parse(saved);
-  return { ...DEFAULT_STOCK };
+  return saved ? JSON.parse(saved) : { ...DEFAULT_STOCK };
 }
 
 function saveStockData(data) {
   localStorage.setItem('dadMedStock', JSON.stringify(data));
+  localStorage.setItem('dadMedStockDate', new Date().toISOString());
 }
 
-// Pladogrel is taken Mon(1), Wed(3), Fri(5) — 3x per week
-// Calculate daily dose per medicine
-function getDailyDose(med) {
-  if (med.pladogrel) return 3 / 7; // average per day
-  return med.morning + med.noon + med.evening;
+function loadStockDate() {
+  const d = localStorage.getItem('dadMedStockDate');
+  return d ? new Date(d) : STOCK_DATE;
 }
 
-// More precise: calculate how many doses of Pladogrel from a given date
-function calcRunOutDate(medName, stock, fromDate) {
-  const med = MEDICINES.find(m => m.name === medName);
-  if (!med) return null;
+function loadPurchaseLogs() {
+  return JSON.parse(localStorage.getItem('dadMedLogs') || '[]');
+}
+function savePurchaseLogs(logs) {
+  localStorage.setItem('dadMedLogs', JSON.stringify(logs));
+}
 
-  if (!med.pladogrel) {
+// ─────────────────────────────────────────────
+// CALCULATIONS
+// ─────────────────────────────────────────────
+function dosesBetween(med, fromDate, toDate) {
+  // Count doses consumed between two dates (exclusive of fromDate day, inclusive of toDate day)
+  const f = new Date(fromDate); f.setHours(0,0,0,0);
+  const t = new Date(toDate);   t.setHours(0,0,0,0);
+  let total = 0;
+  const cur = new Date(f);
+  cur.setDate(cur.getDate() + 1);
+  while (cur <= t) {
+    const dow = cur.getDay();
     const dailyDose = med.morning + med.noon + med.evening;
-    if (dailyDose === 0) return null;
+    if (med.special === 'mwf') {
+      if (dow === 1 || dow === 3 || dow === 5) total += dailyDose;
+    } else {
+      total += dailyDose;
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+  return total;
+}
+
+function calcExpectedStock(medName, actualStock, stockDate, asOfDate) {
+  const med = getMedicines().find(m => m.name === medName);
+  if (!med) return actualStock;
+  const consumed = dosesBetween(med, stockDate, asOfDate);
+  return Math.max(0, actualStock - consumed);
+}
+
+function calcRunOutDate(medName, stock, fromDate) {
+  const med = getMedicines().find(m => m.name === medName);
+  if (!med) return null;
+  const dailyDose = med.morning + med.noon + med.evening;
+  if (dailyDose === 0) return null;
+
+  if (med.special !== 'mwf') {
     const daysLeft = Math.floor(stock / dailyDose);
-    const runOut = new Date(fromDate);
-    runOut.setDate(runOut.getDate() + daysLeft);
-    return runOut;
+    const r = new Date(fromDate);
+    r.setDate(r.getDate() + daysLeft);
+    return r;
   } else {
-    // Pladogrel: count actual Mon/Wed/Fri days
     let remaining = stock;
-    let d = new Date(fromDate);
-    let day = 0;
-    // fromDate stock is already prepared for that day, so start counting next day
-    while (remaining > 0) {
+    const d = new Date(fromDate);
+    let safety = 0;
+    while (remaining > 0 && safety < 3000) {
       d.setDate(d.getDate() + 1);
-      const dow = d.getDay(); // 0=Sun,1=Mon,...,6=Sat
-      if (dow === 1 || dow === 3 || dow === 5) {
-        remaining -= 1;
-      }
-      day++;
-      if (day > 3000) break; // safety
+      const dow = d.getDay();
+      if (dow === 1 || dow === 3 || dow === 5) remaining -= dailyDose;
+      safety++;
     }
     return new Date(d);
   }
 }
 
 function daysUntil(date) {
-  const today = new Date();
-  today.setHours(0,0,0,0);
-  const d = new Date(date);
-  d.setHours(0,0,0,0);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = new Date(date); d.setHours(0,0,0,0);
   return Math.round((d - today) / 86400000);
 }
 
 function fmtDate(date) {
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(date).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
 }
-
+function fmtDateShort(date) {
+  return new Date(date).toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+}
 function getDow(date) {
-  return date.toLocaleDateString('en-GB', { weekday: 'long' });
+  return new Date(date).toLocaleDateString('en-GB', { weekday:'long' });
 }
-
 function getStatus(days) {
-  if (days <= 7) return 'critical';
+  if (days <= 7)  return 'critical';
   if (days <= 14) return 'warn';
   return 'safe';
 }
-
 function getStatusLabel(days) {
-  if (days <= 7) return 'Urgent';
+  if (days <= 7)  return 'Urgent';
   if (days <= 14) return 'Soon';
   return 'OK';
+}
+function doseSummary(med) {
+  if (med.special === 'mwf') return '1× Mon/Wed/Fri';
+  return [
+    med.morning > 0 ? `${med.morning}× AM` : '',
+    med.noon    > 0 ? `${med.noon}× Noon`  : '',
+    med.evening > 0 ? `${med.evening}× PM` : '',
+  ].filter(Boolean).join(' · ');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─────────────────────────────────────────────
+// RENDER: STOCK STATUS
+// ─────────────────────────────────────────────
+let activeStockFilter = null; // 'critical' | 'warn' | 'safe' | null
+
+function filterStock(status) {
+  // Toggle: clicking same filter again clears it
+  activeStockFilter = activeStockFilter === status ? null : status;
+
+  // Update banner cell highlight
+  document.querySelectorAll('.summary-cell').forEach(c => {
+    c.classList.remove('active-filter','active-filter-red','active-filter-yellow','active-filter-green');
+  });
+  if (activeStockFilter) {
+    const idx = activeStockFilter === 'critical' ? 0 : activeStockFilter === 'warn' ? 1 : 2;
+    const colorCls = activeStockFilter === 'critical' ? 'active-filter-red' : activeStockFilter === 'warn' ? 'active-filter-yellow' : 'active-filter-green';
+    const cells = document.querySelectorAll('.summary-cell');
+    cells[idx].classList.add('active-filter', colorCls);
+  }
+
+  // Show/hide cards
+  document.querySelectorAll('.stock-card').forEach(card => {
+    if (!activeStockFilter || card.dataset.status === activeStockFilter) {
+      card.classList.remove('hidden-by-filter');
+    } else {
+      card.classList.add('hidden-by-filter');
+    }
+  });
+
+  // Update hint text on all cells
+  document.querySelectorAll('.filter-hint').forEach(h => {
+    h.textContent = activeStockFilter ? 'tap again to clear' : 'tap to filter';
+  });
 }
 
 function renderStock() {
   const stock = loadStock();
+  const stockDate = loadStockDate();
+  const today = new Date();
   const grid = document.getElementById('stockGrid');
   const banner = document.getElementById('summaryBanner');
+  const lbl = document.getElementById('stockSectionLabel');
   grid.innerHTML = '';
+  let critical=0, warn=0, safe=0;
 
-  let critical = 0, warn = 0, safe = 0;
+  lbl.textContent = `Current Stock — last updated ${fmtDate(stockDate)}`;
 
-  MEDICINES.forEach(med => {
-    const qty = stock[med.name] || 0;
-    const runOut = calcRunOutDate(med.name, qty, STOCK_DATE);
+  // Build list, compute status, then sort: critical → warn → safe, then by days ascending
+  const statusOrder = { critical: 0, warn: 1, safe: 2 };
+  const medList = getMedicines().map(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    const runOut = calcRunOutDate(med.name, expected, today);
     const days = runOut ? daysUntil(runOut) : 999;
     const status = getStatus(days);
+    return { med, expected, runOut, days, status };
+  }).sort((a, b) => {
+    const so = statusOrder[a.status] - statusOrder[b.status];
+    return so !== 0 ? so : a.days - b.days;
+  });
+
+  medList.forEach(({ med, expected, runOut, days, status }) => {
     if (status === 'critical') critical++;
     else if (status === 'warn') warn++;
     else safe++;
 
-    const dailyDose = med.pladogrel
-      ? '1× Mon/Wed/Fri'
-      : [
-          med.morning > 0 ? `${med.morning}× AM` : '',
-          med.noon > 0 ? `${med.noon}× Noon` : '',
-          med.evening > 0 ? `${med.evening}× PM` : ''
-        ].filter(Boolean).join(' · ');
-
     const card = document.createElement('div');
     card.className = `stock-card status-${status}`;
+    card.dataset.status = status;
     card.innerHTML = `
       <div class="stock-card-name">${med.name}</div>
-      <div class="stock-card-doses">${dailyDose}</div>
-      <div class="stock-card-count">${qty}</div>
+      <div class="stock-card-doses">${doseSummary(med)}</div>
+      <div class="stock-card-count">${expected}</div>
       <div class="stock-card-days">${runOut ? `runs out ${fmtDate(runOut)}` : '—'}</div>
       <div class="status-chip">${getStatusLabel(days)} · ${days < 999 ? days + 'd left' : '—'}</div>
     `;
@@ -684,43 +564,56 @@ function renderStock() {
   });
 
   banner.innerHTML = `
-    <div class="summary-cell">
+    <div class="summary-cell" onclick="filterStock('critical')">
       <div class="summary-num red">${critical}</div>
-      <div class="summary-label">Critical (≤7 days)</div>
+      <div class="summary-label">Urgent (≤7 days)</div>
+      <div class="filter-hint">tap to filter</div>
     </div>
-    <div class="summary-cell">
+    <div class="summary-cell" onclick="filterStock('warn')">
       <div class="summary-num yellow">${warn}</div>
-      <div class="summary-label">Low (≤14 days)</div>
+      <div class="summary-label">Soon (8–14 days)</div>
+      <div class="filter-hint">tap to filter</div>
     </div>
-    <div class="summary-cell">
+    <div class="summary-cell" onclick="filterStock('safe')">
       <div class="summary-num green">${safe}</div>
-      <div class="summary-label">Sufficient</div>
+      <div class="summary-label">Sufficient (>14 days)</div>
+      <div class="filter-hint">tap to filter</div>
     </div>
   `;
+
+  // Re-apply active filter if one was set before re-render
+  if (activeStockFilter) {
+    const f = activeStockFilter;
+    activeStockFilter = null; // reset so filterStock toggles correctly
+    filterStock(f);
+  }
 }
 
+// ─────────────────────────────────────────────
+// RENDER: PURCHASE REMINDERS
+// ─────────────────────────────────────────────
 function renderPurchase() {
   const stock = loadStock();
+  const stockDate = loadStockDate();
+  const today = new Date();
   const timeline = document.getElementById('purchaseTimeline');
   timeline.innerHTML = '';
 
-  // Get all run-out dates
-  const items = MEDICINES.map(med => {
-    const qty = stock[med.name] || 0;
-    const runOut = calcRunOutDate(med.name, qty, STOCK_DATE);
-    return { name: med.name, stock: qty, runOut, days: runOut ? daysUntil(runOut) : 999 };
-  }).filter(i => i.runOut).sort((a, b) => a.runOut - b.runOut);
+  const items = getMedicines().map(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    const runOut = calcRunOutDate(med.name, expected, today);
+    return { name: med.name, stock: expected, runOut, days: runOut ? daysUntil(runOut) : 999 };
+  }).filter(i => i.runOut).sort((a,b) => a.runOut - b.runOut);
 
-  // Group by proximity (within 3 days of each other → buy together)
+  // Group by proximity ≤3 days
   const groups = [];
   let i = 0;
   while (i < items.length) {
     const anchor = items[i].runOut;
     const group = [];
-    while (i < items.length) {
-      const diff = Math.abs(daysUntil(items[i].runOut) - daysUntil(anchor));
-      if (diff <= 3) { group.push(items[i]); i++; }
-      else break;
+    while (i < items.length && Math.abs(daysUntil(items[i].runOut) - daysUntil(anchor)) <= 3) {
+      group.push(items[i++]);
     }
     groups.push({ anchor, items: group });
   }
@@ -737,8 +630,7 @@ function renderPurchase() {
       <div class="timeline-date-header">
         <div class="timeline-dot ${cls}"></div>
         <div>
-          <div class="timeline-date">${fmtDate(g.anchor)} <span style="font-size:13px;font-weight:400;font-style:italic;color:var(--ink-faint)">${getDow(g.anchor)}</span></div>
-          <div class="timeline-dow" style="margin-top:2px"></div>
+          <div class="timeline-date">${fmtDate(g.anchor)} <span style="font-size:12px;font-weight:400;font-style:italic;color:var(--ink-faint)">${getDow(g.anchor)}</span></div>
         </div>
         <span class="days-away ${cls}">${label} · ${daysLabel}</span>
       </div>
@@ -747,117 +639,348 @@ function renderPurchase() {
           <div class="timeline-item">
             <span class="timeline-item-name">${it.name}</span>
             <span class="timeline-item-stock">${it.stock} left · runs out ${fmtDate(it.runOut)}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
+          </div>`).join('')}
+      </div>`;
     timeline.appendChild(group);
   });
 }
 
-function renderSchedule() {
+// ─────────────────────────────────────────────
+// GOOGLE CALENDAR EXPORT
+// ─────────────────────────────────────────────
+function exportToGCal() {
+  const stock = loadStock();
+  const stockDate = loadStockDate();
   const today = new Date();
-  const dow = today.getDay(); // 0=Sun
-  const isPladogrelDay = dow === 1 || dow === 3 || dow === 5;
-  const label = document.getElementById('scheduleLabel');
-  const grid = document.getElementById('scheduleGrid');
 
-  label.textContent = `${today.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' })} — ${isPladogrelDay ? 'Pladogrel day ✓' : 'No Pladogrel today'}`;
+  const urgent = getMedicines().map(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    const runOut = calcRunOutDate(med.name, expected, today);
+    const days = runOut ? daysUntil(runOut) : 999;
+    return { name: med.name, runOut, days };
+  }).filter(m => m.runOut && m.days <= 7);
 
-  const sessions = [
-    {
-      label: 'Morning',
-      time: '~8:00 AM',
-      meds: [
-        { name:'Vomizole', qty:1 }, { name:'Mucosta', qty:1 },
-        { name:'Gliquidone', qty:1 }, { name:'Jardiance', qty:1 },
-        { name:'Arcalion', qty:2 }, { name:'Neuroaid', qty:2 },
-        { name:'Concor', qty:1 }, { name:'Interlac', qty:1 },
-        ...(isPladogrelDay ? [{ name:'Pladogrel', qty:1, note:'Mon/Wed/Fri' }] : []),
-        { name:'Glaucon', qty:1 }, { name:'Aspar K', qty:1 }, { name:'Vitafol', qty:1 },
-      ]
-    },
-    {
-      label: 'Noon',
-      time: '~12:00 PM',
-      meds: [
-        { name:'Gliquidone', qty:1 }, { name:'Neuroaid', qty:2 }, { name:'Prostam', qty:1 },
-      ]
-    },
-    {
-      label: 'Evening',
-      time: '~7:00 PM',
-      meds: [
-        { name:'Mucosta', qty:1 }, { name:'Gliquidone', qty:1 }, { name:'Neuroaid', qty:2 },
-        { name:'Rozet', qty:1 }, { name:'Canderin', qty:1 }, { name:'Interlac', qty:1 },
-      ]
+  if (urgent.length === 0) {
+    alert('No urgent medicines right now. Nothing to add to calendar.');
+    return;
+  }
+
+  // Group urgent by run-out date proximity
+  const groups = [];
+  const sorted = urgent.sort((a,b) => a.runOut - b.runOut);
+  let i = 0;
+  while (i < sorted.length) {
+    const anchor = sorted[i].runOut;
+    const group = [];
+    while (i < sorted.length && Math.abs(daysUntil(sorted[i].runOut) - daysUntil(anchor)) <= 2) {
+      group.push(sorted[i++]);
     }
-  ];
+    // Schedule reminder exactly 7 days before run-out — the day it becomes urgent
+    const alertDate = new Date(anchor);
+    alertDate.setDate(alertDate.getDate() - 7);
+    if (alertDate < today) alertDate.setTime(today.getTime());
+    groups.push({ alertDate, anchor, names: group.map(g => g.name) });
+  }
 
-  grid.innerHTML = sessions.map(s => `
-    <div class="time-block">
-      <div class="time-block-header">
-        <span class="time-label">${s.label}</span>
-        <span>${s.time}</span>
-      </div>
-      <div class="time-block-body">
-        ${s.meds.map(m => `
-          <div class="med-row">
-            <div class="med-qty">${m.qty}</div>
-            <div class="med-name">${m.name}</div>
-            ${m.note ? `<div class="med-note">${m.note}</div>` : ''}
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
+  groups.forEach((g, idx) => {
+    const d = g.alertDate;
+    const ymd = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+    const title = encodeURIComponent(`🛒 Buy Medicine: ${g.names.join(', ')}`);
+    const details = encodeURIComponent(`Stock runs out on ${fmtDate(g.anchor)}.\nPurchase needed for: ${g.names.join(', ')}`);
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${ymd}/${ymd}&details=${details}`;
+    // Stagger opening to avoid popup blockers
+    setTimeout(() => window.open(url, '_blank'), idx * 800);
+  });
+
+  showToast(`Opening ${groups.length} calendar event(s)...`);
 }
 
+// ─────────────────────────────────────────────
+// RENDER: SCHEDULE
+// ─────────────────────────────────────────────
+function renderSchedule() {
+  const today = new Date();
+  const dow = today.getDay();
+  const isMwf = dow === 1 || dow === 3 || dow === 5;
+  const medicines = getMedicines();
+
+  document.getElementById('scheduleLabel').textContent =
+    `${today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} — ${isMwf ? 'Pladogrel day ✓' : 'No Pladogrel today'}`;
+
+  const sessions = ['morning','noon','evening'];
+  const sessionLabels = { morning:'Morning', noon:'Noon', evening:'Evening' };
+  const sessionTimes  = { morning:'~8:00 AM', noon:'~12:00 PM', evening:'~7:00 PM' };
+
+  document.getElementById('scheduleGrid').innerHTML = sessions.map(sess => {
+    const meds = medicines.filter(m => {
+      if (m.special === 'mwf' && !isMwf) return false;
+      return m[sess] > 0;
+    });
+    if (meds.length === 0) return '';
+    return `
+      <div class="time-block">
+        <div class="time-block-header">
+          <span class="time-label">${sessionLabels[sess]}</span>
+          <span>${sessionTimes[sess]}</span>
+        </div>
+        <div class="time-block-body">
+          ${meds.map(m => `
+            <div class="med-row">
+              <div class="med-qty">${m[sess]}</div>
+              <div class="med-name">${m.name}</div>
+              ${m.special === 'mwf' ? '<div class="med-note">Mon/Wed/Fri</div>' : ''}
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// RENDER: UPDATE STOCK (with expected)
+// ─────────────────────────────────────────────
 function renderUpdateGrid() {
   const stock = loadStock();
+  const stockDate = loadStockDate();
+  const today = new Date();
   const grid = document.getElementById('updateGrid');
-  grid.innerHTML = MEDICINES.map(med => `
-    <div class="input-group">
-      <label>${med.name}</label>
-      <input type="number" id="inp_${med.name.replace(' ','_')}" value="${stock[med.name] || 0}" min="0">
-    </div>
-  `).join('');
+
+  grid.innerHTML = getMedicines().map(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    const key = med.name.replace(/\s/g,'_');
+    return `
+      <div class="input-group">
+        <label>${med.name}</label>
+        <div class="expected-hint">Expected: ${expected}</div>
+        <input type="number" id="inp_${key}" value="${expected}" min="0"
+          oninput="checkDiff('${key}', ${expected})">
+        <div class="diff-hint match" id="diff_${key}">= matches expected</div>
+      </div>`;
+  }).join('');
+}
+
+function checkDiff(key, expected) {
+  const inp = document.getElementById(`inp_${key}`);
+  const diff = document.getElementById(`diff_${key}`);
+  const val = parseInt(inp.value) || 0;
+  const d = val - expected;
+  inp.className = d === 0 ? 'match-ok' : 'mismatch';
+  if (d === 0) { diff.textContent = '= matches expected'; diff.className = 'diff-hint match'; }
+  else if (d > 0) { diff.textContent = `+${d} over expected`; diff.className = 'diff-hint over'; }
+  else { diff.textContent = `${d} under expected`; diff.className = 'diff-hint under'; }
+}
+
+function fillExpected() {
+  const stock = loadStock();
+  const stockDate = loadStockDate();
+  const today = new Date();
+  getMedicines().forEach(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    const key = med.name.replace(/\s/g,'_');
+    const inp = document.getElementById(`inp_${key}`);
+    if (inp) { inp.value = expected; checkDiff(key, expected); }
+  });
 }
 
 function saveStock() {
-  const stock = {};
-  MEDICINES.forEach(med => {
-    const inp = document.getElementById(`inp_${med.name.replace(' ','_')}`);
-    stock[med.name] = parseInt(inp.value) || 0;
+  const newStock = {};
+  getMedicines().forEach(med => {
+    const key = med.name.replace(/\s/g,'_');
+    const inp = document.getElementById(`inp_${key}`);
+    newStock[med.name] = parseInt(inp?.value) || 0;
   });
-  saveStockData(stock);
-  alert('Stock updated! Refreshing all views...');
+  saveStockData(newStock);
+  showToast('Stock updated!');
   renderAll();
   switchTab('stock');
 }
 
+// ─────────────────────────────────────────────
+// RENDER: PURCHASE LOG
+// ─────────────────────────────────────────────
+function renderPurchaseLogGrid() {
+  const grid = document.getElementById('purchaseLogGrid');
+  grid.innerHTML = getMedicines().map(med => {
+    const key = med.name.replace(/\s/g,'_');
+    return `
+      <div class="input-group">
+        <label>${med.name}</label>
+        <input type="number" id="plog_${key}" value="0" min="0" placeholder="qty bought">
+      </div>`;
+  }).join('');
+}
+
+function clearPurchaseInputs() {
+  getMedicines().forEach(med => {
+    const key = med.name.replace(/\s/g,'_');
+    const inp = document.getElementById(`plog_${key}`);
+    if (inp) inp.value = 0;
+  });
+}
+
+function savePurchaseLog() {
+  const stock = loadStock();
+  const purchased = {};
+  let any = false;
+
+  getMedicines().forEach(med => {
+    const key = med.name.replace(/\s/g,'_');
+    const inp = document.getElementById(`plog_${key}`);
+    const qty = parseInt(inp?.value) || 0;
+    if (qty > 0) { purchased[med.name] = qty; any = true; }
+  });
+
+  if (!any) { showToast('No quantities entered.'); return; }
+
+  // Add to current expected stock
+  const stockDate = loadStockDate();
+  const today = new Date();
+  const newStock = {};
+  getMedicines().forEach(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    newStock[med.name] = expected + (purchased[med.name] || 0);
+  });
+  saveStockData(newStock);
+
+  // Save log entry
+  const logs = loadPurchaseLogs();
+  logs.unshift({ date: new Date().toISOString(), items: purchased });
+  savePurchaseLogs(logs);
+
+  clearPurchaseInputs();
+  showToast('Purchase added to stock!');
+  renderAll();
+  renderPurchaseHistory();
+}
+
+function renderPurchaseHistory() {
+  const logs = loadPurchaseLogs();
+  const el = document.getElementById('purchaseHistory');
+  if (logs.length === 0) {
+    el.innerHTML = '<p style="font-size:11px;color:var(--ink-faint)">No purchase history yet.</p>';
+    return;
+  }
+  el.innerHTML = logs.map((log, idx) => `
+    <div class="log-entry">
+      <div class="log-entry-date">${fmtDate(log.date)}</div>
+      <div class="log-entry-items">
+        ${Object.entries(log.items).map(([name, qty]) =>
+          `<span class="log-entry-pill">+${qty} ${name}</span>`).join('')}
+      </div>
+      <button class="log-entry-delete" onclick="deleteLog(${idx})" title="Delete">✕</button>
+    </div>`).join('');
+}
+
+function deleteLog(idx) {
+  const logs = loadPurchaseLogs();
+  logs.splice(idx, 1);
+  savePurchaseLogs(logs);
+  renderPurchaseHistory();
+  showToast('Log entry removed.');
+}
+
+// ─────────────────────────────────────────────
+// ADD NEW MEDICINE
+// ─────────────────────────────────────────────
+function addNewMedicine() {
+  const name    = document.getElementById('newMedName').value.trim();
+  const morning = parseInt(document.getElementById('newMedMorning').value) || 0;
+  const noon    = parseInt(document.getElementById('newMedNoon').value)    || 0;
+  const evening = parseInt(document.getElementById('newMedEvening').value) || 0;
+  const special = document.getElementById('newMedSpecial').value;
+  const initStock = parseInt(document.getElementById('newMedStock').value) || 0;
+  const notes   = document.getElementById('newMedNotes').value.trim();
+
+  if (!name) { showToast('Please enter a medicine name.'); return; }
+  if (getMedicines().find(m => m.name.toLowerCase() === name.toLowerCase())) {
+    showToast('Medicine already exists.'); return;
+  }
+
+  const extra = JSON.parse(localStorage.getItem('dadMedExtra') || '[]');
+  extra.push({ name, morning, noon, evening, special, notes });
+  localStorage.setItem('dadMedExtra', JSON.stringify(extra));
+
+  const stock = loadStock();
+  stock[name] = initStock;
+  saveStockData(stock);
+
+  // Reset form
+  document.getElementById('newMedName').value = '';
+  document.getElementById('newMedMorning').value = 0;
+  document.getElementById('newMedNoon').value = 0;
+  document.getElementById('newMedEvening').value = 0;
+  document.getElementById('newMedStock').value = 0;
+  document.getElementById('newMedNotes').value = '';
+
+  showToast(`${name} added!`);
+  renderAll();
+  renderMedList();
+}
+
+function deleteMedicine(name) {
+  if (!confirm(`Remove ${name} from the list?`)) return;
+  const extra = JSON.parse(localStorage.getItem('dadMedExtra') || '[]');
+  const updated = extra.filter(m => m.name !== name);
+  localStorage.setItem('dadMedExtra', JSON.stringify(updated));
+  showToast(`${name} removed.`);
+  renderAll();
+  renderMedList();
+}
+
+function renderMedList() {
+  const stock = loadStock();
+  const stockDate = loadStockDate();
+  const today = new Date();
+  const tbody = document.getElementById('medListBody');
+  tbody.innerHTML = getMedicines().map(med => {
+    const recorded = stock[med.name] || 0;
+    const expected = calcExpectedStock(med.name, recorded, stockDate, today);
+    const isBuiltin = BUILTIN_MEDICINES.some(b => b.name === med.name);
+    return `
+      <tr>
+        <td class="med-td-name">${med.name}</td>
+        <td>${doseSummary(med)}</td>
+        <td>${expected}</td>
+        <td class="med-td-notes">${med.notes || '—'}</td>
+        <td>${isBuiltin ? '' : `<button class="btn-del" onclick="deleteMedicine('${med.name}')">Remove</button>`}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// TAB SWITCHING
+// ─────────────────────────────────────────────
+const TAB_NAMES = ['stock','purchase','schedule','update','log','addmed'];
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  const idx = TAB_NAMES.indexOf(name);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  document.getElementById(`tab-${name}`).classList.add('active');
+  if (name === 'log') renderPurchaseHistory();
+  if (name === 'addmed') renderMedList();
+  if (name === 'update') renderUpdateGrid();
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
 function renderAll() {
   renderStock();
   renderPurchase();
   renderSchedule();
   renderUpdateGrid();
+  renderPurchaseLogGrid();
 }
 
-function switchTab(name) {
-  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-  const tabs = ['stock','purchase','schedule','update'];
-  const idx = tabs.indexOf(name);
-  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
-  document.getElementById(`tab-${name}`).classList.add('active');
-}
-
-// Header date
 const now = new Date();
 document.getElementById('currentDateDisplay').textContent =
-  now.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
-const dows = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-document.getElementById('dayBadge').textContent = dows[now.getDay()];
+  now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('dayBadge').textContent =
+  ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()];
 
 renderAll();
 </script>
